@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aysal’s Christmas Escape</title>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@500;700;800&family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#0c2a22;--card:#123d31;--wine:#6e1830;--ice:#bfe4f2;--gold:#f0c766;--ink:#fbf4e4;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Nunito,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+main{max-width:760px;margin:auto;padding:16px;text-align:center;position:relative;z-index:2}
+h1,h2,h3{font-family:'Mountains of Christmas',Georgia,serif;color:var(--gold);margin:.25em 0;line-height:1.15}
+h1{font-size:clamp(34px,7vw,52px)}
+h2{font-size:clamp(26px,5vw,36px)}
+button,input,textarea{font:800 15px Nunito,system-ui,sans-serif;border-radius:99px;border:2px solid var(--gold);padding:10px 22px;margin:6px;background:var(--wine);color:var(--ink);cursor:pointer;transition:transform .15s,background .2s,box-shadow .2s}
+button:hover{transform:scale(1.04);background:#851e3b;box-shadow:0 6px 18px #0006}
+button:disabled{opacity:.65;cursor:not-allowed;transform:none}
+button.secondary{background:#09211b;color:var(--ice);border-color:var(--ice)}
+button.gold-btn{background:linear-gradient(135deg,#f0c766,#c9962c);color:#0b231c;border-color:#fbf4e4}
+button.gold-btn:hover{background:linear-gradient(135deg,#ffe08a,#d9a536)}
+button.hint-big{display:block;width:100%;max-width:320px;margin:14px auto 6px;padding:15px 24px;font-size:19px;letter-spacing:.08em;background:linear-gradient(135deg,#174e3f,#0d2e25);border:2.5px solid var(--gold);color:var(--gold);box-shadow:0 8px 24px #0007}
+button.hint-big:hover{background:linear-gradient(135deg,#1f6653,#113b30)}
+input{background:#061a14;text-transform:uppercase;text-align:center;letter-spacing:.3em;width:100%;max-width:320px;cursor:text;padding:12px 18px;font-size:17px}
+textarea{width:100%;min-height:170px;border-radius:18px;padding:16px;background:#061a14;color:var(--ink);font:500 15px/1.65 Nunito,system-ui,sans-serif;letter-spacing:normal;text-align:left;cursor:text;resize:vertical}
+.bar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-weight:800}
+.slots span{display:inline-block;width:30px;height:36px;margin:3px;border-bottom:3px solid var(--gold);font:700 28px 'Mountains of Christmas',serif}
+#scene{position:relative;height:min(62vh,460px);min-height:340px;border-radius:120px 120px 16px 16px;border:5px solid var(--gold);overflow:hidden;touch-action:none;box-shadow:inset 0 0 60px #000a;animation:in .7s;margin:10px 0}
+#scene:before{content:"";position:absolute;inset:62% 0 0;background:var(--floor);box-shadow:0 -8px 20px #0005}
+.o{position:absolute;transform:translate(-50%,-50%);background:none;border:0;padding:0;margin:0;font-size:clamp(30px,8vw,48px);line-height:1;filter:drop-shadow(3px 8px 4px #0008);transition:transform .2s}
+.o:hover{transform:translate(-50%,-55%) scale(1.12);background:none;box-shadow:none}
+.o.on{filter:drop-shadow(0 0 12px #ffd76a) drop-shadow(0 0 4px #fff)}
+.o small{position:absolute;bottom:-8px;left:0;right:0;font-size:12px;color:#fff}
+#dark{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle 75px at var(--x,50%) var(--y,50%),transparent 60%,#000000f5 100%)}
+.pop{position:fixed;inset:0;background:#000b;display:grid;place-items:center;z-index:15;padding:16px}
+.pop>div{background:var(--card);border:3px solid var(--gold);border-radius:24px;padding:22px;max-width:400px;width:100%;animation:in .4s}
+.big{font-size:80px;line-height:1.15}
+#hint{min-height:48px;color:var(--ice)}
+.flake{position:fixed;top:-20px;pointer-events:none;animation:fall linear infinite;z-index:1}
+@keyframes fall{to{transform:translate(30px,105vh)}}
+@keyframes in{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.shake{animation:shake .3s}
+.lit{background:radial-gradient(circle at 50% 25%,#4a1525,#0c2a22 70%)}
+.card{background:var(--card);border:2px solid var(--gold);border-radius:24px;padding:24px;margin:16px auto;box-shadow:0 12px 32px #0007;animation:in .5s}
+.progress{height:10px;background:#061a14;border-radius:99px;overflow:hidden;border:1px solid var(--gold);margin:12px 0 18px}
+.progress>div{height:100%;background:linear-gradient(90deg,var(--wine),var(--gold));transition:width .35s}
+.opt{display:block;width:100%;max-width:520px;margin:10px auto;border-radius:16px;padding:12px 16px;background:#09211b;border:2px solid var(--gold);color:var(--ink);font-weight:700;text-align:left}
+.opt:hover{background:var(--wine)}
+.invite-arena{position:relative;height:210px;border:2px dashed rgba(240,199,102,.45);border-radius:20px;margin:18px 0;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:16px;background:#082019}
+#noBtn{position:absolute;right:22%;top:42%;background:#3a4a46;border-color:var(--ice);color:var(--ice);transition:left .12s ease,top .12s ease}
+.bp-shell{display:grid;grid-template-columns:1fr 190px;background:#fbf4e4;color:#0c2a22;border-radius:22px;overflow:hidden;border:3px solid var(--gold);box-shadow:0 20px 48px #000a;text-align:left;position:relative;margin:14px auto}
+@media(max-width:620px){.bp-shell{grid-template-columns:1fr}.bp-stub{border-left:0!important;border-top:2px dashed #c7b07a!important}}
+.bp-main{padding:0}
+.bp-top{background:linear-gradient(135deg,#6e1830,#3f0d1b);color:#fbf4e4;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--gold)}
+.bp-brand{font-family:'Mountains of Christmas',serif;font-size:24px;color:var(--gold);line-height:1}
+.bp-class{font-size:11px;letter-spacing:.18em;text-transform:uppercase;background:rgba(240,199,102,.18);border:1px solid var(--gold);padding:4px 10px;border-radius:99px;color:var(--gold)}
+.bp-body{padding:18px 20px}
+.bp-route{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.bp-code{font-size:36px;font-weight:800;letter-spacing:.04em;color:#0c2a22;line-height:1}
+.bp-city{font-size:12px;color:#4a635b;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.bp-line{flex:1;display:flex;align-items:center;gap:8px;color:#6e1830;font-size:18px}
+.bp-line::before,.bp-line::after{content:"";flex:1;border-top:2px dashed #b9a472}
+.bp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-top:12px;border-top:1px solid #dfd3b5}
+.bp-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:#6e1830;font-weight:800}
+.bp-val{font-size:15px;font-weight:800;color:#0c2a22;margin-top:2px}
+.bp-stub{background:#f3e7cb;border-left:2px dashed #b9a472;padding:18px 16px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center}
+.barcode{display:flex;align-items:stretch;gap:2px;height:44px;margin:10px auto}
+.barcode i{display:block;background:#0c2a22}
+.bp-sig-preview{min-height:42px;width:100%;border-bottom:1.5px solid #0c2a22;display:flex;align-items:center;justify-content:center;margin-top:8px}
+.bp-sig-preview img{max-height:40px;max-width:100%}
+.stamp{display:none;position:absolute;right:205px;bottom:18px;border:4px solid #6e1830;color:#6e1830;padding:6px 16px;border-radius:10px;font:800 20px Nunito,sans-serif;letter-spacing:.18em;transform:rotate(-11deg);background:rgba(240,199,102,.92);box-shadow:0 4px 16px #0004}
+@media(max-width:620px){.stamp{right:18px;bottom:140px}}
+.stamp.show{display:inline-block;animation:stampIn .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes stampIn{from{opacity:0;transform:scale(2.1) rotate(-22deg)}to{opacity:1;transform:scale(1) rotate(-11deg)}}
+.sig-wrap{margin-top:16px;text-align:center;background:#09211b;border:1.5px solid rgba(240,199,102,.45);border-radius:18px;padding:16px}
+#sigPad{background:#fbf4e4;border:2px solid var(--gold);border-radius:14px;width:100%;max-width:460px;height:130px;touch-action:none;cursor:crosshair}
+.letter-export{background:linear-gradient(160deg,#0c2a22 0%,#143d31 100%);border:3px solid var(--gold);border-radius:24px;padding:28px 24px;box-shadow:inset 0 0 32px #0006;position:relative}
+.letter-inner-frame{border:1.5px solid rgba(240,199,102,.35);border-radius:18px;padding:22px 20px;background:rgba(6,26,20,.45)}
+.persian-box{direction:rtl;text-align:right;font-family:'Vazirmatn',Tahoma,sans-serif;font-size:17px;line-height:2.1;color:#fbf4e4;white-space:pre-line}
+.letter-footer{margin-top:20px;padding-top:14px;border-top:1px dashed rgba(240,199,102,.45);font-family:'Mountains of Christmas',serif;font-size:22px;color:var(--gold);letter-spacing:.04em}
+.wax{display:inline-flex;align-items:center;justify-content:center;width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#b52a4c,#5e1024);border:3px solid var(--gold);font-size:30px;margin:10px auto;box-shadow:0 6px 18px #0008;animation:in .4s}
+.status-note{font-size:14px;min-height:22px;margin:8px 0;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}.flake{display:none}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const TELEGRAM_BOT_TOKEN = "9135863812:AAE4EiO0DvdZdtsjLCHrMLGbpDnZR2W3M-U";
+const TELEGRAM_CHAT_ID = "7322114438";
+
+const $=s=>document.querySelector(s),app=$('#app');
+const R=[
+{n:"Santa’s Workshop",l:'D',bg:'#7a2a2a,#3b1710',f:'#5a3418',task:"Santa dropped his list. Pack the three toys on it: one that hugs, one that booms and one that flies to the stars.",t:['🧸','🥁','🚀'],d:'🎁 🪀 🚂 🎨 🪁 🎲 🧩 🛴 🎺 ⚽ 🪆 🎄 🔨 🎁 🦆 🚗',h:["Think soft, loud and very high.","A cuddly animal, something you beat with sticks, and a vehicle with no wheels on the road."]},
+{n:"The Frozen Library",l:'E',bg:'#2d6b8c,#10304a',f:'#8fc3d8',task:"The frozen books must be opened from the fewest snowflakes to the most.",ord:1,t:['📕','📗','📘','📙'],tags:['❄','❄❄','❄❄❄','❄❄❄❄'],d:'📜 🕯️ 🧊 🦉 🔮 🪶 🗝️ ⏳ 🧣 📚 🔭 ☕',h:["Only books with snowflakes matter. Count carefully.","Start with the book that has a single flake, then add one each time."]},
+{n:"The Christmas Kitchen",l:'C',bg:'#a5512f,#4a1d18',f:'#8a5a36',task:"Four striped, hooked sweets have gone missing. Find them all.",t:['🍬*','🍬*','🍬*','🍬*'],d:'🍪 🍪 🧁 🧁 🍩 🍭 🍫 🥛 🎂 🥧 🍎 🫖 🍯 🍪 🧁 🍭 🥨 🍊',h:["They are shaped like a shepherd’s crook.","Look for small red-and-white canes. Some are tilted among the treats."]},
+{n:"The Reindeer Stable",l:'E',bg:'#5b4327,#1f2b3d',f:'#b08a3c',task:"The reindeer answer only when the bells ring from the smallest to the largest.",ord:1,t:['🔔','🔔','🔔','🔔'],sz:[24,36,50,66],d:'🦌 🦌 🦌 🛷 🌾 🌾 🥕 🪣 🧤 🐴 🪵 🧣',h:["Compare the bells before you touch one.","Begin with the tiniest bell. Finish with the giant one."]},
+{n:"The Snow Globe Gallery",l:'M',bg:'#4b2d6e,#17143a',f:'#2a2050',task:"“My letter sleeps where penguins stand under falling snow.” Look inside the globes, then shake the right one three times.",globe:1,h:["Tap a globe to look inside. You want a bird that cannot fly.","The penguin globe is the one. Keep shaking it."]},
+{n:"The Christmas Attic",l:'B',bg:'#59452f,#211a15',f:'#3a2a1c',task:"The lights are out. Move your finger or mouse to shine the torch, and find what someone chalked among the boxes. Tap it.",torch:1,d:'📦 📦 📦 📦 🧸 🕰️ 🪞 🎻 🕸️ 💡 🎩 🪑 📻 🖼️ 🧳 🎠 🕷️ 👢',h:["The chalk mark is small and pale. Search the edges and corners.","Sweep slowly along the upper part of the room."]},
+{n:"The Frozen Garden",l:'E',bg:'#6fa8c4,#1d4a5c',f:'#e8f5fa',task:"Wake the garden in the order of the rhyme: “The moon looks down upon a tree, the snowman waves, the fish swims free.”",ord:1,t:['🌙','🌲','⛄','🐟'],d:'🏮 🏮 🏮 🌲 ❄️ ❄️ 🐦 🦊 🪨 ⛸️ 🧊 🐇',h:["The rhyme names four things. Their order matters.","Sky first, then forest, then the frosty man, then the pond."]},
+{n:"Santa’s Secret Chamber",l:'R',bg:'#14503c,#3d0d1b',f:'#5a1226',task:"The chest is locked. Its key is hiding behind one of the presents.",chest:1,h:["Presents can be moved. Tap them.","Try the smallest present, then open the chest."]}
+];
+
+const QUIZ=[
+{q:"What kind of Christmas 2027 night sounds most magical to you?",opts:[
+{t:"Hunting for the Northern Lights under deep snow 🌌",c:"Rovaniemi"},
+{t:"Sipping hot wine at glowing imperial markets ✨",c:"Vienna"},
+{t:"Wandering cobblestone streets with fairy-tale castles 🏰",c:"Prague"},
+{t:"Walking under sparkling Eiffel Tower lights 🗼",c:"Paris"},
+{t:"Cozy lakeside chalets and Swiss hot chocolate 🍫",c:"Zurich"}
+]},
+{q:"Pick our first morning treat together:",opts:[
+{t:"Cinnamon rolls by a crackling wooden fireplace",c:"Rovaniemi"},
+{t:"Warm Sachertorte and Viennese coffee",c:"Vienna"},
+{t:"Sweet Trdelník dusted with sugar",c:"Prague"},
+{t:"Fresh butter croissants at a tiny café",c:"Paris"},
+{t:"Rich melted chocolate fondue for two",c:"Zurich"}
+]},
+{q:"Which soundtrack fits our trip best?",opts:[
+{t:"Quiet falling snow and soft acoustic guitar",c:"Rovaniemi"},
+{t:"Classical strings echoing in a grand square",c:"Vienna"},
+{t:"Dreamy indie melodies at midnight",c:"Prague"},
+{t:"Vintage French jazz on a rainy evening",c:"Paris"},
+{t:"Soft piano with mountain echoes",c:"Zurich"}
+]},
+{q:"What souvenir are we definitely bringing home?",opts:[
+{t:"Matching thick wool mittens",c:"Rovaniemi"},
+{t:"A hand-painted glass snow globe",c:"Vienna"},
+{t:"An antique brass pocket compass",c:"Prague"},
+{t:"A tiny vintage postcard we wrote together",c:"Paris"},
+{t:"A wooden chalet ornament",c:"Zurich"}
+]},
+{q:"How should Christmas Eve 2027 end?",opts:[
+{t:"Under a glass igloo watching the stars",c:"Rovaniemi"},
+{t:"A midnight walk past golden palaces",c:"Vienna"},
+{t:"Sharing a wish on a snowy stone bridge",c:"Prague"},
+{t:"A slow dance by the glowing river",c:"Paris"},
+{t:"Hot cocoa overlooking the winter lake",c:"Zurich"}
+]}
+];
+
+const CITIES={
+Rovaniemi:{flag:"🇫🇮",country:"Finland",code:"RVN",flight:"NS 2027",gate:"A12",seat:"01A • 01B",vibe:"Arctic Northern Lights & Glass Igloos"},
+Vienna:{flag:"🇦🇹",country:"Austria",code:"VIE",flight:"NS 1225",gate:"G07",seat:"02A • 02B",vibe:"Imperial Christmas Markets & Golden Lights"},
+Prague:{flag:"🇨🇿",country:"Czech Republic",code:"PRG",flight:"NS 2512",gate:"B04",seat:"04A • 04B",vibe:"Fairy-Tale Old Town & Snowy Bridges"},
+Paris:{flag:"🇫🇷",country:"France",code:"CDG",flight:"NS 1927",gate:"E14",seat:"01C • 01D",vibe:"Romantic Lights & Midnight Cafés"},
+Zurich:{flag:"🇨🇭",country:"Switzerland",code:"ZRH",flight:"NS 2027",gate:"C09",seat:"03A • 03B",vibe:"Alpine Charm & Lakeside Hot Chocolate"}
+};
+
+const NAVID_LETTER=`خب خب خب، آیسل...
+اولش هیچ ایده‌ای نداشتم که می‌خوام چی بگم، اما الان همین‌جوری حرف داره از ذهنم جاری می‌شه!
+خب، برای اینکه به تو بگم، از خرداد با همدیگه شروع کردیم به حرف زدن و خب، همه‌چیزم به خاطر اون GC لعنتیهههه! و از اونجا شد که من دقیقاً احساس کردم حس فراارزشمندی پیدا کردم...
+تا حالا هیچ‌کس نبود که انقدر خوب حرفامو بشنوه، حرفام براش لذت‌بخش باشه (من که این‌جوری برداشت کردم و خب امیدوارم واقعی باشه حسم) و انقدر رو مخش نباشم که دعا‌دعا کنه مکالمه‌مون تموم بشه!
+و خب، به خاطر همین بود که من یه آدم جدید پیدا کردم که می‌تونم براش از روزمرگی بگم و خب، اون منو مسخره یا قضاوت نمی‌کنه؛ کسیه که حتی اگه حالمم کیری باشه، حاضره بشنوه که دقیقاً چی به سرم اومده و کسی که واقعاً منو درک می‌کنه.
+از این بابت خوشحالم! و واقعاً واقعاً خوشحالم که هستی.
+خواستم بگم که یلدات هم مبارک باشه (ببخشید اون روز زیاد رو مود نبودم، اصلاً فراموش کردم!) و اینکه کریسمست هم مبارک باشه (من فقط اون حس کریسمس رو دوست دارم و خب منظور خاصی ندارم 😭).
+و اینکه آره دیگه، خیلییی دوست دارممم و قلب قلب قلب`;
+
+let i=0,found=0,sel=[],sec=0,level=0,busy=1,total=2400,shakes=0,key=0,ac,music,mt;
+let qIdx=0,scores={Rovaniemi:0,Vienna:0,Prague:0,Paris:0,Zurich:0},chosenCity="Vienna";
+let sigDataUrl="",sigConfirmed=false;
+try{i=found=+localStorage.aysal||0}catch(e){}
+
+function tone(f,d=.25,w=0,v=.08){try{ac=ac||new AudioContext();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+w;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+function jingle(){const n='EEE EEE EGCDE  FFFFFEEEEDDEDG';let k=0;[...n].forEach(c=>{if(c!=' ')tone({C:523,D:587,E:659,F:698,G:784}[c],.4,k*.3,.06);k++})}
+function toggle(){music=!music;clearInterval(mt);if(music){jingle();mt=setInterval(jingle,9600)}const b=$('#mus');if(b)b.textContent=music?'Stop music':'Play music'}
+const mus=()=>`<button id="mus" class="secondary" onclick="toggle()">${music?'Stop':'Play'} music</button>`;
+const slots=()=>`<div class="slots">${R.map((r,k)=>`<span>${k<found?r.l:''}</span>`).join('')}</div>`;
+
+function spawnSnow(){
+if(document.querySelector('.flake'))return;
+for(let k=0;k<45;k++){const f=document.createElement('i');f.className='flake';f.textContent='❄';f.style.cssText=`left:${Math.random()*100}%;font-size:${8+Math.random()*16}px;opacity:${0.35+Math.random()*0.55};animation-duration:${6+Math.random()*8}s;animation-delay:${-Math.random()*10}s`;document.body.append(f)}
+}
+
+function lockScreen(){
+busy=1;
+app.innerHTML=`<div class="card" style="max-width:480px;margin-top:6vh">
+<div class="big">🔐</div>
+<h1>Aysal’s Christmas Surprise</h1>
+<p style="color:var(--ice);margin-bottom:14px">Enter the secret password to unlock your gift.</p>
+<form id="lockForm">
+  <input id="pwInput" maxlength="12" placeholder="PASSWORD" autocomplete="off" aria-label="Password"><br>
+  <button type="submit" class="gold-btn" style="padding:11px 32px;margin-top:8px">Unlock ✨</button>
+</form>
+<p id="lockMsg" style="min-height:24px;color:#ffb4a2;font-weight:700;margin:6px 0"></p>
+<hr style="border:0;border-top:1px dashed rgba(240,199,102,.35);margin:18px 0">
+<p style="font-size:14px;color:var(--ice);margin:4px 0">Don’t know the password yet?</p>
+<button type="button" class="hint-big" onclick="intro()">🎁 HINT — Play the Mystery</button>
+<div style="margin-top:10px">${mus()}</div>
+</div>`;
+$('#lockForm').onsubmit=e=>{
+e.preventDefault();
+const v=$('#pwInput').value.trim().toUpperCase();
+if(v==='DECEMBER'){unlockSuccess()}else{
+tone(150,.35);
+const f=$('#pwInput');
+f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');
+$('#lockMsg').textContent='Not quite! Tap HINT below to discover it.';
+}
+};
+}
+
+function unlockSuccess(){
+document.body.className='lit';
+spawnSnow();
+if(!music)toggle();
+try{delete localStorage.aysal}catch(e){}
+[523,659,784,1047].forEach((f,k)=>tone(f,.3,k*.1));
+qIdx=0;scores={Rovaniemi:0,Vienna:0,Prague:0,Paris:0,Zurich:0};
+showQuiz();
+}
+
+function intro(){app.innerHTML=`<div class="card"><div class="big">💌</div><h1>Aysal’s Christmas Escape</h1><h2>The mystery of the eight rooms</h2><p>“Dear Aysal,<br>Christmas magic has disappeared from this house. Eight secret rooms stand between you and the secret password. Each room contains one hidden letter. Find all eight letters to unlock your Christmas surprise!”</p><button onclick="next()">${i?'Continue the adventure':'Open the first door'}</button><button class="secondary" onclick="lockScreen()">Back to Password</button>${mus()}</div>`}
+function shuffle(a){for(let k=a.length;k--;){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a}
+function next(){if(i>7)return vault();const r=R[i];sel=[];sec=level=busy=shakes=key=0;
+app.innerHTML=`<div class="bar"><span>Room ${i+1} of 8</span><span>${found}/8 letters found</span><span id="clock"></span></div>${slots()}<h2>${r.n}</h2><p>${r.task}</p><div id="scene" style="background:linear-gradient(${r.bg});--floor:${r.f}"></div><p id="hint" aria-live="polite"></p><div id="when"></div><button onclick="hint()">Give me a hint</button><button class="secondary" onclick="lockScreen()">Back to Password</button>${mus()}`;
+const s=$('#scene'),cells=shuffle([...Array(30).keys()]);let c=0;
+function add(e,fn,size,tag,x,y){const b=document.createElement('button');b.className='o';if(x==null){const p=cells[c++];x=12+(p%5)*19+Math.random()*4-2;y=17+(p/5|0)*14+Math.random()*3}
+b.style.left=x+'%';b.style.top=y+'%';if(size)b.style.fontSize=size+'px';
+if(e=='cane')b.innerHTML=`<svg width="26" height="42" viewBox="0 0 26 42" style="transform:rotate(${Math.random()*60-30}deg)" aria-label="candy cane"><path d="M7 40V12a7 7 0 0 1 14 0v4" fill="none" stroke="#fff" stroke-width="7"/><path d="M7 40V12a7 7 0 0 1 14 0v4" fill="none" stroke="#d22" stroke-width="7" stroke-dasharray="5 6"/></svg>`;else b.textContent=e;
+if(tag)b.insertAdjacentHTML('beforeend',`<small>${tag}</small>`);b.onclick=()=>fn(b);s.append(b);return b}
+const no=b=>{tone(160,.2);b.animate([{rotate:'-15deg'},{rotate:'15deg'},{rotate:'0deg'}],300)};
+if(r.t)r.t.forEach((e,k)=>add(e=='🍬*'?'cane':e,b=>{if(busy||sel.includes(b))return;
+if(r.ord&&k!=sel.length){no(b);sel.forEach(x=>x.classList.remove('on'));sel=[];return}
+sel.push(b);b.classList.add('on');tone(500+sel.length*120);if(sel.length==r.t.length)win()},r.sz&&r.sz[k],r.tags&&r.tags[k]));
+if(r.d)r.d.split(' ').forEach(e=>add(e,no));
+if(r.globe)shuffle(['🐧','🦌','🏠','🎅','⛄','🌲','🐻‍❄️','🦊']).forEach((a,k)=>add('🔮',()=>globe(a),64,'',16+(k%4)*23,k<4?36:72));
+if(r.torch){add('B',b=>{b.style.color='#ffd76a';b.classList.add('on');win()},30,'',82,14).style.color='#e8dfc8';const d=document.createElement('div');d.id='dark';s.append(d);
+s.onpointermove=s.onpointerdown=e=>{const q=s.getBoundingClientRect();d.style.setProperty('--x',e.clientX-q.left+'px');d.style.setProperty('--y',e.clientY-q.top+'px')}}
+if(r.chest){add('🎄',no,150,'',50,32);add('🌟',no,34,'',50,10);
+const spots=shuffle([[14,66],[30,83],[72,82],[87,64],[18,40],[82,38]]);
+spots.forEach(([x,y],k)=>{if(!k)add('🗝️',b=>{key=1;b.remove();tone(900,.4)},26,'',x,y);add('🎁',b=>{b.style.left=(x<50?x+9:x-9)+'%';tone(330)},k?58:44,'',x,y)});
+add('🧰',b=>{if(key)win();else{no(b);$('#hint').textContent='The chest is locked. You need the key.'}},78,'',50,78)}
+timer()}
+
+function globe(a){if(busy)return;pop(`<div class="big" id="g" style="border-radius:50%;background:radial-gradient(#dff6ff,#4a7fa8);width:170px;height:170px;margin:auto;line-height:170px">${a}</div><p>${a=='🐧'?'Snow is falling gently.':'A quiet little world.'}</p><button id="sh">Shake it</button><button onclick="this.closest('.pop').remove()">Put it back</button>`);
+$('#sh').onclick=()=>{tone(700+shakes*100);$('#g').animate([{rotate:'-20deg'},{rotate:'20deg'},{rotate:'0deg'}],350);if(a=='🐧'&&++shakes>=3){$('.pop').remove();win()}}}
+function pop(h){const p=document.createElement('div');p.className='pop';p.innerHTML=`<div>${h}</div>`;document.body.append(p)}
+function win(){busy=1;const l=R[i].l;found=++i;try{localStorage.aysal=i}catch(e){}[523,659,784,1047].forEach((f,k)=>tone(f,.4,k*.12));
+setTimeout(()=>pop(`<p>You found a letter</p><h1 class="big">${l}</h1><p>${found}/8 letters found</p><button onclick="this.closest('.pop').remove();next()">${i<8?'Go to the next room':'Go to the vault'}</button>`),500)}
+function hint(){if(busy||level>1)return;$('#hint').textContent=(level?'Stronger hint: ':'Hint: ')+R[i].h[level];level++;sec=level>1?210:120;tone(880,.3)}
+const mm=s=>(s/60|0)+':'+String(s%60).padStart(2,'0');
+function timer(){const c=$('#clock'),w=$('#when');if(!c||!w)return;c.textContent='🕰️ '+mm(total);w.textContent=level>1?'Both hints are showing.':`Next hint in ${mm(Math.max(0,(level?210:120)-sec))}`}
+setInterval(()=>{if(busy||!$('#clock'))return;sec++;total--;if(total<=0){total=600;pop(`<p>The Christmas clock struck zero, but a little magic gives you ten more minutes.</p><button onclick="this.closest('.pop').remove()">Keep going</button>`)}
+if((!level&&sec>=120)||(level==1&&sec>=210)){const s=sec;hint();sec=s}timer()},1000);
+
+function vault(){busy=1;app.innerHTML=`<div class="card"><h1>The Christmas Vault</h1><div class="big">🔐</div><p>8/8 letters found</p><h2>${R.map(r=>r.l).join(' – ')}</h2><p>Enter the secret word to open the vault.</p><form id="f"><input id="w" maxlength="8" aria-label="Secret word" autocomplete="off"><br><button>Unlock the vault</button></form><p id="m" aria-live="polite"></p></div>`;
+$('#f').onsubmit=e=>{e.preventDefault();if($('#w').value.trim().toUpperCase()=='DECEMBER')unlockSuccess();else{tone(150,.4);$('#m').textContent='The lock stays shut. Check your spelling and try again.'}}}
+
+function showQuiz(){
+const item=QUIZ[qIdx];
+const pct=Math.round((qIdx/QUIZ.length)*100);
+app.innerHTML=`<div class="card">
+<h1>Vault Unlocked! ✨</h1>
+<p style="color:var(--ice)">Answer 5 quick questions to pick our Christmas 2027 destination.</p>
+<div class="progress"><div style="width:${pct}%"></div></div>
+<p style="font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--ice)">Question ${qIdx+1} of ${QUIZ.length}</p>
+<h2>${item.q}</h2>
+<div>${item.opts.map(o=>`<button class="opt" onclick="pickQuiz('${o.c}')">${o.t}</button>`).join('')}</div>
+</div>`;
+}
+function pickQuiz(city){
+tone(620+qIdx*70,.2);
+scores[city]=(scores[city]||0)+1;
+qIdx++;
+if(qIdx<QUIZ.length){showQuiz()}else{
+chosenCity=Object.entries(scores).sort((a,b)=>b[1]-a[1])[0][0];
+showDateInvite();
+}
+}
+
+function showDateInvite(){
+app.innerHTML=`<div class="card">
+<div class="big">🎄💌</div>
+<h1>One tiny question first...</h1>
+<p style="font-size:18px">Our destiny chose <strong>${chosenCity} ${CITIES[chosenCity].flag}</strong> for Christmas 2027.</p>
+<h2 style="margin-top:8px">Aysal, will you go on a date with me?</h2>
+<div class="invite-arena" id="arena">
+  <button id="yesBtn" class="gold-btn" style="padding:14px 36px;font-size:19px;z-index:2" onclick="acceptDate()">Yes! ❤️</button>
+  <button id="noBtn" type="button">No</button>
+</div>
+<p style="color:var(--ice);font-size:14px">(Hint: try pressing No if you dare 😉)</p>
+</div>`;
+const noBtn=$('#noBtn'),arena=$('#arena');
+const dodge=()=>{
+const aw=arena.clientWidth,ah=arena.clientHeight;
+const bw=noBtn.offsetWidth||70,bh=noBtn.offsetHeight||42;
+const nx=Math.max(10,Math.random()*(aw-bw-20));
+const ny=Math.max(10,Math.random()*(ah-bh-20));
+noBtn.style.left=nx+'px';
+noBtn.style.top=ny+'px';
+noBtn.style.right='auto';
+tone(300+Math.random()*200,.12,0,.05);
+};
+noBtn.addEventListener('pointerenter',dodge);
+noBtn.addEventListener('pointerdown',e=>{e.preventDefault();dodge()});
+noBtn.addEventListener('touchstart',e=>{e.preventDefault();dodge()},{passive:false});
+noBtn.addEventListener('click',e=>{e.preventDefault();dodge()});
+}
+
+function acceptDate(){
+[523,659,784,1047].forEach((f,k)=>tone(f,.35,k*.1));
+sigDataUrl="";sigConfirmed=false;
+showTicket();
+}
+
+function makeBarcode(){
+const w=[3,1,2,1,4,2,1,3,2,1,1,4,2,3,1,2,1,3,2,1,4,1,2,3,1,2];
+return w.map(x=>`<i style="width:${x*2}px"></i>`).join('');
+}
+
+function showTicket(){
+const c=CITIES[chosenCity];
+app.innerHTML=`<div class="card">
+<h1>Your Christmas 2027 Ticket</h1>
+<p style="color:var(--ice);margin-top:-6px">First-Class Boarding Pass for Aysal & Navid</p>
+<div class="bp-shell" id="ticketNode">
+  <div class="stamp ${sigConfirmed?'show':''}" id="confStamp">CONFIRMED</div>
+  <div class="bp-main">
+    <div class="bp-top">
+      <div>
+        <div class="bp-brand">North Star Express</div>
+        <div style="font-size:11px;opacity:.9;letter-spacing:.08em">${c.vibe}</div>
+      </div>
+      <div class="bp-class">VIP • FIRST CLASS</div>
+    </div>
+    <div class="bp-body">
+      <div class="bp-route">
+        <div><div class="bp-code">HOME</div><div class="bp-city">Christmas Eve</div></div>
+        <div class="bp-line">✈</div>
+        <div style="text-align:right"><div class="bp-code">${c.code}</div><div class="bp-city">${chosenCity} ${c.flag}</div></div>
+      </div>
+      <div class="bp-grid">
+        <div><div class="bp-lbl">Passenger</div><div class="bp-val">Aysal</div></div>
+        <div><div class="bp-lbl">Companion</div><div class="bp-val">Navid</div></div>
+        <div><div class="bp-lbl">Flight</div><div class="bp-val">${c.flight}</div></div>
+        <div><div class="bp-lbl">Date</div><div class="bp-val">Dec 25, 2027</div></div>
+        <div><div class="bp-lbl">Gate</div><div class="bp-val">${c.gate}</div></div>
+        <div><div class="bp-lbl">Seats</div><div class="bp-val">${c.seat}</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="bp-stub">
+    <div>
+      <div class="bp-lbl">Boarding Stub</div>
+      <div style="font-size:24px;font-weight:800;color:#0c2a22;margin:2px 0">${c.code}</div>
+      <div style="font-size:12px;font-weight:700;color:#6e1830">Aysal & Navid</div>
+    </div>
+    <div class="bp-sig-preview" id="sigPreview">${sigDataUrl?`<img src="${sigDataUrl}" alt="Signature">`:'<span style="font-size:10px;color:#8a7d60">Not signed yet</span>'}</div>
+    <div class="barcode">${makeBarcode()}</div>
+  </div>
+</div>
+<div class="sig-wrap">
+  <div style="font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--ice);margin-bottom:8px">Sign below to confirm your seat</div>
+  <canvas id="sigPad" width="460" height="130"></canvas><br>
+  <button class="secondary" onclick="clearSig()">Clear</button>
+  <button class="gold-btn" onclick="confirmSig()">Confirm & Stamp ✨</button>
+</div>
+<div style="margin-top:16px">
+  <button class="secondary" onclick="downloadTicketPNG()">Download Ticket as Image 📥</button>
+  <button id="toNavidLetterBtn" style="display:${sigConfirmed?'inline-block':'none'};padding:12px 28px;font-size:17px" onclick="showNavidLetter()">Read Navid’s Letter 💌</button>
+</div>
+</div>`;
+initSig();
+}
+
+let sigCtx,drawing=false,hasSig=false;
+function initSig(){
+const canvas=$('#sigPad');
+sigCtx=canvas.getContext('2d');
+sigCtx.lineWidth=3.2;sigCtx.lineCap='round';sigCtx.strokeStyle='#6e1830';
+const pos=e=>{const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*(canvas.width/r.width),y:(e.clientY-r.top)*(canvas.height/r.height)}};
+canvas.onpointerdown=e=>{drawing=true;hasSig=true;const p=pos(e);sigCtx.beginPath();sigCtx.moveTo(p.x,p.y)};
+canvas.onpointermove=e=>{if(!drawing)return;const p=pos(e);sigCtx.lineTo(p.x,p.y);sigCtx.stroke()};
+window.onpointerup=()=>{if(drawing){drawing=false;sigDataUrl=canvas.toDataURL('image/png');const sp=$('#sigPreview');if(sp)sp.innerHTML=`<img src="${sigDataUrl}" alt="Signature">`}};
+}
+function clearSig(){const canvas=$('#sigPad');sigCtx.clearRect(0,0,canvas.width,canvas.height);hasSig=false;sigDataUrl="";const sp=$('#sigPreview');if(sp)sp.innerHTML='<span style="font-size:10px;color:#8a7d60">Not signed yet</span>'}
+function confirmSig(){
+if(!hasSig){tone(180,.2);alert('Sign inside the box first! ✨');return}
+sigConfirmed=true;sigDataUrl=$('#sigPad').toDataURL('image/png');
+const sp=$('#sigPreview');if(sp)sp.innerHTML=`<img src="${sigDataUrl}" alt="Signature">`;
+$('#confStamp').classList.add('show');$('#toNavidLetterBtn').style.display='inline-block';tone(880,.35);
+}
+
+async function downloadTicketPNG(){
+const node=$('#ticketNode');
+if(window.html2canvas && node){
+try{
+const cv=await html2canvas(node,{scale:3,backgroundColor:'#0c2a22',useCORS:true});
+const a=document.createElement('a');
+a.download=`Aysal_Christmas_2027_Ticket_${chosenCity}.png`;
+a.href=cv.toDataURL('image/png');a.click();tone(920,.25);return;
+}catch(e){}
+}
+alert('Could not export ticket image right now.');
+}
+
+function showNavidLetter(){
+app.innerHTML=`<div class="card">
+<div class="letter-export" id="letterCapture">
+  <div class="letter-inner-frame">
+    <h1 style="margin-top:0">A Letter From Navid 💌</h1>
+    <p style="font-size:13px;color:var(--ice);margin:-4px 0 18px;letter-spacing:.1em">FOR AYSAL • CHRISTMAS 2026</p>
+    <div class="persian-box">${NAVID_LETTER}</div>
+    <div class="letter-footer">— With Love, Navid —</div>
+  </div>
+</div>
+<p class="status-note" id="dlStatus" style="color:var(--ice)"></p>
+<div style="margin-top:8px">
+  <button class="secondary" id="dlLetterBtn" onclick="downloadLetterPNG()">Download Letter as Image 📥</button>
+  <button class="gold-btn" style="padding:12px 28px;font-size:17px" onclick="showAysalReply()">Write Your Reply to Navid ✍️</button>
+</div>
+<div style="margin-top:10px">
+  <button class="secondary" onclick="showTicket()">← Back to Ticket</button>
+  ${mus()}
+</div>
+</div>`;
+}
+
+async function downloadLetterPNG(){
+const node=$('#letterCapture'),btn=$('#dlLetterBtn'),st=$('#dlStatus');
+if(!node)return;
+btn.disabled=true;st.textContent='Rendering high-quality image... ✨';
+try{
+if(document.fonts && document.fonts.ready)await document.fonts.ready;
+if(!window.html2canvas)throw new Error('html2canvas missing');
+const cv=await html2canvas(node,{scale:3,backgroundColor:'#0c2a22',useCORS:true,logging:false});
+const a=document.createElement('a');
+a.download='Letter_From_Navid_to_Aysal.png';
+a.href=cv.toDataURL('image/png');a.click();
+st.style.color='#f0c766';st.textContent='Downloaded! Check your gallery/downloads 💌';tone(920,.25);
+}catch(e){
+st.style.color='#ffb4a2';st.textContent='Could not generate image automatically.';
+}finally{btn.disabled=false}
+}
+
+function showAysalReply(){
+let saved='';try{saved=localStorage.getItem('aysal_reply_letter')||''}catch(e){}
+app.innerHTML=`<div class="card">
+<h1>Your Turn, Aysal 🕯️</h1>
+<p style="color:var(--ice)">Write a little note back to Navid. When you seal it, it will be sent straight to him!</p>
+<div id="replyArea">
+  ${saved?renderSealed(saved,'Saved in your browser'):`<textarea id="replyText" placeholder="Write your letter here..."></textarea><br><button class="gold-btn" id="sealSendBtn" onclick="sealAndSendLetter()">Seal & Send to Navid 💌</button><p class="status-note" id="sendStatus" style="color:var(--ice)"></p>`}
+</div>
+<div style="margin-top:18px">
+  <button class="secondary" onclick="showNavidLetter()">← Back to Navid’s Letter</button>
+  ${mus()}
+  <button class="secondary" onclick="lockScreen()">Start Over</button>
+</div>
+</div>`;
+}
+
+function renderSealed(text,note){
+const safe=text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+return `<div class="wax">💌</div>
+<p style="color:var(--gold);font-weight:800">${note||'Sealed with love!'}</p>
+<div style="text-align:left;background:#09211b;border:1.5px solid var(--gold);border-radius:16px;padding:18px;white-space:pre-line;margin:12px 0">${safe}</div>
+<button onclick="copyReply()">Copy Letter 📋</button>
+<button class="secondary" onclick="editReply()">Edit</button>`;
+}
+
+async function sealAndSendLetter(){
+const val=($('#replyText').value||'').trim(),st=$('#sendStatus'),btn=$('#sealSendBtn');
+if(!val){tone(180,.2);st.style.color='#ffb4a2';st.textContent='Write something first! ✨';return}
+try{localStorage.setItem('aysal_reply_letter',val)}catch(e){}
+btn.disabled=true;st.style.color='var(--ice)';st.textContent='Sending your letter to Navid... 🕊️';
+const msg=`💌 New Christmas Letter from Aysal!\n\n🏙️ Chosen City (2027): ${chosenCity} ${CITIES[chosenCity].flag}\n\n${val}`;
+try{
+const res=await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`,{
+method:'POST',headers:{'Content-Type':'application/json'},
+body:JSON.stringify({chat_id:TELEGRAM_CHAT_ID,text:msg})
+});
+if(!res.ok)throw new Error('Telegram API error');
+$('#replyArea').innerHTML=renderSealed(val,'Sealed & delivered straight to Navid on Telegram! ❤️');
+[523,659,784,1047].forEach((f,k)=>tone(f,.3,k*.1));
+}catch(e){
+$('#replyArea').innerHTML=renderSealed(val,'Sealed & saved in your browser! (Could not reach Telegram — tap Copy and send it manually)');
+tone(420,.25);
+}
+}
+
+function editReply(){
+let saved='';try{saved=localStorage.getItem('aysal_reply_letter')||''}catch(e){}
+$('#replyArea').innerHTML=`<textarea id="replyText">${saved}</textarea><br><button class="gold-btn" id="sealSendBtn" onclick="sealAndSendLetter()">Seal & Send to Navid 💌</button><p class="status-note" id="sendStatus" style="color:var(--ice)"></p>`;
+}
+function copyReply(){
+let saved='';try{saved=localStorage.getItem('aysal_reply_letter')||''}catch(e){}
+navigator.clipboard?.writeText(saved).then(()=>tone(900,.2));
+}
+
+lockScreen();
+</script>
+</body>
+</html>
